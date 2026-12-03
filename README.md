@@ -2,7 +2,11 @@
 
 A public transport management app built for the Application Programming course lab. It will cover routes, vehicles, bookings, trips and fares.
 
+<<<<<<< HEAD
 **we used :** VB.NET Windows Forms, Visual Studio Designer, and MySQL.
+=======
+ExpressGo is a VB.NET Windows Forms application for the course lab. It includes a monochrome splash screen that checks the configured MySQL connection before opening the login form. The login form and saved-data workflows are not implemented yet.
+>>>>>>> dd16efb (modifiying EXPRESSGO.SLNX,frmSplash.Designer.vb,frmSplash.resx,FrmSplash.vd,README.md)
 
 ## Project Status
 
@@ -58,6 +62,7 @@ ExpressGo/
 ## Open and Build
 
 1. Open `ExpressGo.sln` in Visual Studio.
+<<<<<<< HEAD
 2. In Solution Explorer, expand the `EXPRESSGO` project.
 3. Right-click `frmSplash.vb` and select **View Designer**. Repeat for `frmLogin.vb`.
 4. Open **View > Toolbox** (or press `Ctrl+Alt+X`) and drag controls onto the form. Select a control and press `F4` to edit its properties.
@@ -117,3 +122,16 @@ git status
 2. Design `frmLogin`: username, password, login button, status label.
 3. Add the MySQL connection check to the splash screen.
 4. Open `frmLogin` when the connection succeeds.
+=======
+2. In Solution Explorer, expand the `EXPRESSGO` project and view `frmSplash.vb` or `frmLogin.vb` in the Designer.
+3. Configure the local database settings as described below.
+4. Build and run the project. It starts with the ExpressGo splash screen, checks the database, and opens the login form after a successful connection.
+
+The splash layout is defined in `frmSplash.Designer.vb`; its animation and startup logic are in `frmSplash.vb`. `Program.vb` starts the splash screen as the application lifetime owner.
+
+## MySQL setup
+
+The splash screen loads database settings from a `.env` file and attempts a MySQL connection before showing the login form. Copy `.env.example` to `.env` in the solution root and fill in `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASS`. The loader searches parent directories from the application directory, so the solution-root `.env` is found when running from Visual Studio. Do not commit real passwords or local `.env` files.
+
+`database/create_database.sql` is a development setup example and uses a placeholder password. Review it before running it in MySQL Workbench. The project uses the included `MySql.Data` and `dotenv.net` NuGet packages. The login form itself is not implemented yet.
+>>>>>>> dd16efb (modifiying EXPRESSGO.SLNX,frmSplash.Designer.vb,frmSplash.resx,FrmSplash.vd,README.md)
